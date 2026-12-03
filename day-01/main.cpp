@@ -13,13 +13,18 @@ int main() {
         return 1;
     }
     std::string line;
+    std::int16_t number;
     std::vector<int> v = {};
 
     while (std::getline(file, line)) {
-        std::print("{}\n", line);
-        v.push_back(2);
+        // convert the string to Int.
+        number = stoi(line);
 
-        //std::cout << line << '\n';
+        //add number to the array.
+        v.push_back(number);
+
+        std::print("{}\n", number);
+
     }
 
     return 0;
