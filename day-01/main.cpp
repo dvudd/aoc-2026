@@ -48,9 +48,18 @@ int main() {
                  return a.second > b.second;
              });
 
-    // Multiply the top three reoccuring values
+    // Read the size of the list
+    int sum = sortedList.size();
+
+    // Multiply the three most reoccuring values
     int x = sortedList[0].first * sortedList[1].first * sortedList[2].first;
-    std::print("{}\n", x);
+
+    // Multiply the three least reoccuring values
+    int y = sortedList[sum - 1].first * sortedList[sum - 2].first * sortedList[sum - 3].first;
+
+    // print the results
+    std::print("Most occuring: {}\n", x);
+    std::print("Least occuring: {}\n", y);
 
     return 0;
 }
