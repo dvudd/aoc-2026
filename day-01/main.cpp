@@ -1,31 +1,56 @@
-#include <cstdint>
 #include <fstream>
 #include <iostream>
 #include <string>
 #include <print>
 #include <vector>
+#include <map>
+#include <algorithm>
 
 int main() {
+    std::string line;
+    std::map<int, int> list;
+    int value;
+
+    // Open the file
     std::ifstream file("input.txt");
 
+    // Throw an error is the file can't be opened.
     if (!file.is_open()) {
         std::cerr << "Error: could not open input.txt\n";
         return 1;
     }
-    std::string line;
-    std::int16_t number;
-    std::vector<int> v = {};
 
+    // Read the file line by line and add its value to the map.
+    // If the value already is in the list then add it's counter by one.
     while (std::getline(file, line)) {
-        // convert the string to Int.
-        number = stoi(line);
 
-        //add number to the array.
-        v.push_back(number);
+        // Convert the value from string to integrer
+        value = stoi(line);
 
-        std::print("{}\n", number);
+        // check if it's already in the list
+        if (list.find(value) != list.end())
+        {
+            list[value] += 1;
+        }
+        else
+        {
+            list.insert({value, 1});
+        }
 
     }
+
+    // Convert the value into a vector
+    std::vector<std::pair<int, int>> sortedList(list.begin(), list.end());
+
+    // Sort the vector by the largest counted number.
+    sort(sortedList.begin(), sortedList.end(),
+             [](const auto& a, const auto& b) {
+                 return a.second > b.second;
+             });
+
+    // Multiply the top three reoccuring values
+    int x = sortedList[0].first * sortedList[1].first * sortedList[2].first;
+    std::print("{}\n", x);
 
     return 0;
 }
