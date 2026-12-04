@@ -3,4 +3,6 @@ This is my first attempt at AOC.
 
 ## Results:
 Day 01: ⭐⭐
-*This took a lot of googling to figure out how maps work.*
+*This took a lot of googling to figure out how maps work.*\
+Day 02: ⭐⭐
+*The sorting of chars broke me.*
