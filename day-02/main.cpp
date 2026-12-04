@@ -10,7 +10,7 @@ int main() {
     */
     std::vector waypoints = {'r', 'o', 'y', 'g', 'b', 'v'};
 
-    std::string program = "roygbv";
+    std::string program = "obbvb";
     int programSize = program.size();
 
     int pos = 0;
@@ -18,22 +18,32 @@ int main() {
 
     for (int i = 0; i < programSize; i++)
     {
-        for (const char& position : waypoints)
+        for (const char& position : program)
         {
-            if (position == program[i])
+            std::print("step: {} ", steps);
+            if (position == waypoints[pos])
             {
-                std::print("loop {} step {}: {} is equal to {}\n", i, steps, program[i], position);
-                steps++;
+                std::print("loop {} pos {}: {} == {}\n", i, pos, position, waypoints[pos]);
                 break;
             }
-            else {
-                std::print("loop {} step {}: {} is NOT equal to {}\n", i, steps, program[i], position);
+            else
+            {
+                std::print("loop {} pos {}: {} != {}\n", i, pos, position, waypoints[pos]);
                 steps++;
             }
         }
+
+        pos++;
+
+        if (pos > programSize)
+        {
+            pos = 0;
+        }
+
     }
 
     std::print("Steps taken: {}\n", steps);
+    std::print("Program Length: {}\n", programSize);
 
     return 0;
 }
