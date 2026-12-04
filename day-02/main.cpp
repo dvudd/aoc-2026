@@ -2,6 +2,7 @@
 #include <iostream>
 #include <print>
 #include <vector>
+#include <algorithm>
 
 int main() {
     // Open the file
@@ -23,6 +24,12 @@ int main() {
     The robot starts at a red waypoint.
     */
     std::vector waypoints = {'r', 'o', 'y', 'g', 'b', 'v'};
+
+    // For part 2: rearrange the program in the least inefficent way.
+    const std::string order = "rvbgyo";
+    std::sort(program.begin(), program.end(), [&order](char a, char b) {
+            return order.find(a) < order.find(b);
+        });
 
     // Keep track of the robots position and how many steps its taken.
     int pos = 1;
