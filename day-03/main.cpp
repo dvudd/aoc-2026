@@ -39,10 +39,20 @@ int main()
         {'#','.','.','#',}
     };*/
 
-    int count = 0;
+   // For testing Part 2, this should return a count of 1 map
+   /*map = {
+       {'.','#','.','.',},
+       {'.','.','.','#',},
+       {'#','.','.','.',},
+       {'.','.','#','.',}
+    };*/
+
+    int count1 = 0;
+    int count2 = 0;
 
     std::vector<int> trees;
 
+    // Part 1: Find any straight rectangels
     // Read one Row in a time
     for (int i = 0; i < map.size(); i++)
     {
@@ -70,7 +80,7 @@ int main()
                 // Check corners for trees
                 if (y < map.size() && right < map[y].size() && map[y][left] == '#' && map[y][right] == '#')
                 {
-                    ++count;
+                    ++count1;
                 }
             }
         }
@@ -79,7 +89,67 @@ int main()
         trees.clear();
     }
 
-    std::print("Total number of maps: {}\n", count);
+    // Part 2: Find squares at any rotation
+    std::vector<std::vector<int>> all_trees;
+    for (int i = 0; i < map.size(); i++)
+    {
+        for (int j = 0; j < map[i].size(); j++)
+        {
+            if (map[i][j] == '#')
+            {
+                all_trees.push_back({i, j});
+            }
+        }
+    }
+
+    // Check if there's a tree at location
+    auto is_tree = [&](int r, int c) -> bool
+    {
+        if (r < 0 || r >= map.size())
+        {
+            return false;
+        }
+        if (c < 0 || c >= map[r].size())
+        {
+            return false;
+        }
+        return map[r][c] == '#';
+    };
+
+    for (int a = 0; a < all_trees.size(); ++a)
+    {
+        for (int b = 0; b < all_trees.size(); ++b)
+        {
+            if (a == b)
+            {
+                continue;
+            }
+
+            // Reading point a and point b
+            int r1 = all_trees[a][0];
+            int c1 = all_trees[a][1];
+            int r2 = all_trees[b][0];
+            int c2 = all_trees[b][1];
+
+            // Calculate the delta between points
+            int dr = r2 - r1;
+            int dc = c2 - c1;
+
+            // Rotate 90 degrees
+            int r3 = r1 - dc;
+            int c3 = c1 + dr;
+            int r4 = r2 - dc;
+            int c4 = c2 + dr;
+
+            if (is_tree(r3, c3) && is_tree(r4, c4))
+            {
+                ++count2;
+            }
+        }
+    }
+
+    std::print("Part 1: {}\n", count1);
+    std::print("Part 2: {}\n", count2 / 4);
 
     return 0;
 }
