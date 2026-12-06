@@ -8,5 +8,5 @@ Day 02: ⭐⭐
 *The sorting of chars broke me.*\
 Day 03: ⭐⭐
 *Loops within loops within loops within loops within loops within loops within loops.*\
-Day 04:
-*.*
+Day 04: ⭐⭐
+*This one felt easier.*
