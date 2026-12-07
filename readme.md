@@ -11,4 +11,5 @@ Day 03: ⭐⭐
 Day 04: ⭐⭐
 *This one felt easier.*\
 Day 05: ⭐⭐
-*I had to look up other people's solution for this one, I did not understand the assignment.*
+*I had to look up other people's solution for this one, I did not understand the assignment.*\
+Day 06: *..*
